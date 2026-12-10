@@ -4,7 +4,7 @@ import sqlite3
 import sys
 from functools import partial
 
-from . import ep04, ep05, ep06, ep07, ep08, ep09, ep10, ep11, ep12, ep13, gaia
+from . import ep04, ep05, ep06, ep07, ep08, ep09, ep10, ep11, ep12, ep13, ep14, gaia
 from .http import load_env
 from .llm import ChatClient, messages_for
 
@@ -20,8 +20,8 @@ def dump(value):
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(prog='python -m agent_port')
-    parser.add_argument('version', choices=['ep04', 'ep05', 'ep06', 'ep07', 'ep08', 'ep09', 'ep10', 'ep11', 'ep12', 'ep13'])
-    parser.add_argument('action', nargs='?', choices=['chat', 'stream', 'plan', 'plan-json', 'gaia', 'agent', 'mcp', 'files', 'rag', 'search', 'recall', 'research', 'sandbox'])
+    parser.add_argument('version', choices=['ep04', 'ep05', 'ep06', 'ep07', 'ep08', 'ep09', 'ep10', 'ep11', 'ep12', 'ep13', 'ep14'])
+    parser.add_argument('action', nargs='?', choices=['chat', 'stream', 'plan', 'plan-json', 'gaia', 'agent', 'mcp', 'files', 'rag', 'search', 'recall', 'research', 'sandbox', 'transfer', 'sequential', 'parallel', 'loop', 'composite', 'agent-tool'])
     parser.add_argument('prompt', nargs='?')
     parser.add_argument('--model')
     parser.add_argument('--limit', type=int, default=3)
@@ -45,7 +45,7 @@ def parse_args(argv=None):
         args.action = args.action or 'transfer'
         if args.action not in ep14.DEFAULT_PROMPTS:
             parser.error(f'ep14 可选模式为 {", ".join(ep14.DEFAULT_PROMPTS)}。')
-    elif False:
+    elif args.action in ep14.DEFAULT_PROMPTS:
         parser.error('多 Agent 工作流从 ep14 开始提供。')
     if args.action is None:
         if args.version not in TERMINAL_VERSIONS:
