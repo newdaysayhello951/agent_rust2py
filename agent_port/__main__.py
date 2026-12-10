@@ -4,7 +4,7 @@ import sqlite3
 import sys
 from functools import partial
 
-from . import ep04, gaia
+from . import ep04, ep05, gaia
 from .http import load_env
 from .llm import ChatClient, messages_for
 
@@ -20,8 +20,8 @@ def dump(value):
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(prog='python -m agent_port')
-    parser.add_argument('version', choices=['ep04'])
-    parser.add_argument('action', nargs='?', choices=['chat', 'stream', 'plan', 'plan-json', 'gaia'])
+    parser.add_argument('version', choices=['ep04', 'ep05'])
+    parser.add_argument('action', nargs='?', choices=['chat', 'stream', 'plan', 'plan-json', 'gaia', 'agent'])
     parser.add_argument('prompt', nargs='?')
     parser.add_argument('--model')
     parser.add_argument('--limit', type=int, default=3)
