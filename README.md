@@ -1,6 +1,6 @@
-# EP07 · 执行轨迹
+# EP08 · 文件与网页 RAG
 
-追踪用户消息、模型的工具请求、工具错误和最终回答。
+从网页或本地文件中取资料，按来源切块，再用向量相似度排序。
 
 本标签是从 Python 迁移代码整理的教学快照。[项目总览和完整配置](https://github.com/newdaysayhello951/agent_rust2py/blob/main/README.md)。
 
@@ -9,11 +9,11 @@
 首次运行时，从 [配置模板](.env.example) 创建 `.env` 并填写模型凭据。已有配置可继续使用。
 
 ```powershell
-python -m agent_port ep07 agent "请用计算器执行 1 除以 0，并说明实际结果。" --trace
+python -m agent_port ep08 search "Python pathlib 官方文档"
 ```
 
-阅读 [本集实现](agent_port/ep07.py) 和 [本集测试](tests/test_ep07.py)。用 `git diff ep06 ep07` 对照上一集。
+阅读 [本集实现](agent_port/ep08.py) 和 [本集测试](tests/test_ep08.py)。用 `git diff ep07 ep08` 对照上一集。
 
 ```powershell
-python -m unittest discover -s tests -p test_ep07.py -v
+python -m unittest discover -s tests -p test_ep08.py -v
 ```
