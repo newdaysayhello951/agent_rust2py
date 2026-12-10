@@ -4,7 +4,7 @@ import sqlite3
 import sys
 from functools import partial
 
-from . import ep04, ep05, ep06, ep07, ep08, gaia
+from . import ep04, ep05, ep06, ep07, ep08, ep09, gaia
 from .http import load_env
 from .llm import ChatClient, messages_for
 
@@ -20,7 +20,7 @@ def dump(value):
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(prog='python -m agent_port')
-    parser.add_argument('version', choices=['ep04', 'ep05', 'ep06', 'ep07', 'ep08'])
+    parser.add_argument('version', choices=['ep04', 'ep05', 'ep06', 'ep07', 'ep08', 'ep09'])
     parser.add_argument('action', nargs='?', choices=['chat', 'stream', 'plan', 'plan-json', 'gaia', 'agent', 'mcp', 'files', 'rag', 'search'])
     parser.add_argument('prompt', nargs='?')
     parser.add_argument('--model')
@@ -32,7 +32,7 @@ def parse_args(argv=None):
     parser.add_argument('--tool-args', default='{}', help='arguments for --tool as a JSON object')
     parser.add_argument('--root', help='directory for local file tools (default: current directory)')
     parser.add_argument('--file', help='text file for rag (ep08+); omit to search the web')
-    parser.add_argument('--context-strategy', choices=('auto', 'sliding', 'compact', 'summarize'), help='context optimization strategy (EP09+)')
+    parser.add_argument('--context-strategy', choices=ep09.STRATEGIES, help='context optimization strategy (EP09+)')
     parser.add_argument('--context-threshold', type=int, help='estimated token threshold (EP09+, default: 20000)')
     parser.add_argument('--keep-recent', type=int, help='number of recent messages to keep (EP09+)')
     parser.add_argument('--memory-db', help='SQLite task memory file (EP11+, default: task_memories.db)')
