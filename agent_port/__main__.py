@@ -4,14 +4,14 @@ import sqlite3
 import sys
 from functools import partial
 
-from . import ep04, ep05, ep06, ep07, ep08, ep09, ep10, ep11, ep12, gaia
+from . import ep04, ep05, ep06, ep07, ep08, ep09, ep10, ep11, ep12, ep13, gaia
 from .http import load_env
 from .llm import ChatClient, messages_for
 
 
-TERMINAL_VERSIONS = {'ep10', 'ep11', 'ep12'}
-MEMORY_VERSIONS = {'ep11', 'ep12'}
-PROCESS_VERSIONS = {'ep12'}
+TERMINAL_VERSIONS = {'ep10', 'ep11', 'ep12', 'ep13'}
+MEMORY_VERSIONS = {'ep11', 'ep12', 'ep13'}
+PROCESS_VERSIONS = {'ep12', 'ep13'}
 
 
 def dump(value):
@@ -20,8 +20,8 @@ def dump(value):
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(prog='python -m agent_port')
-    parser.add_argument('version', choices=['ep04', 'ep05', 'ep06', 'ep07', 'ep08', 'ep09', 'ep10', 'ep11', 'ep12'])
-    parser.add_argument('action', nargs='?', choices=['chat', 'stream', 'plan', 'plan-json', 'gaia', 'agent', 'mcp', 'files', 'rag', 'search', 'recall', 'research'])
+    parser.add_argument('version', choices=['ep04', 'ep05', 'ep06', 'ep07', 'ep08', 'ep09', 'ep10', 'ep11', 'ep12', 'ep13'])
+    parser.add_argument('action', nargs='?', choices=['chat', 'stream', 'plan', 'plan-json', 'gaia', 'agent', 'mcp', 'files', 'rag', 'search', 'recall', 'research', 'sandbox'])
     parser.add_argument('prompt', nargs='?')
     parser.add_argument('--model')
     parser.add_argument('--limit', type=int, default=3)
